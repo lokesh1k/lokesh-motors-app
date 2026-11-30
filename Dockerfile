@@ -3,19 +3,22 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-# Copy root package files
+# Copy root and client package definitions
 COPY package*.json ./
 COPY tsconfig.server.json ./
-
-# Copy client and server configs and source
 COPY client/package*.json ./client/
-COPY server/ ./server/
-COPY client/ ./client/
 
 # Install root dependencies
 RUN npm install
 
-# Build both client and server
+# Install client dependencies
+RUN npm --prefix client install
+
+# Copy source code
+COPY server/ ./server/
+COPY client/ ./client/
+
+# Build server and client
 RUN npm run build
 
 # Production runtime stage
@@ -25,7 +28,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Install production-only dependencies
+# Install production-only server dependencies
 COPY package*.json ./
 RUN npm install --omit=dev
 
