@@ -5,15 +5,17 @@ WORKDIR /app
 
 # Copy root package files
 COPY package*.json ./
-COPY tsconfig.json ./
+COPY tsconfig.server.json ./
 
-# Copy client and server configs
+# Copy client and server configs and source
 COPY client/package*.json ./client/
 COPY server/ ./server/
 COPY client/ ./client/
 
-# Install dependencies and build
+# Install root dependencies
 RUN npm install
+
+# Build both client and server
 RUN npm run build
 
 # Production runtime stage
@@ -23,10 +25,11 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Copy built server and client assets
+# Install production-only dependencies
 COPY package*.json ./
 RUN npm install --omit=dev
 
+# Copy compiled artifacts from builder stage
 COPY --from=builder /app/dist-server ./dist-server
 COPY --from=builder /app/client/dist ./client/dist
 
