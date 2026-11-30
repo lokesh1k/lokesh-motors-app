@@ -1,0 +1,12 @@
+node_modules
+client/node_modules
+dist
+dist-server
+client/dist
+.git
+.env
+.env.local
+*.log
+scratch
+data/*.db*
+!data/.gitkeep

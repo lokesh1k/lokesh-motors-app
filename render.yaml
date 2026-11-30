@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lokesh-motors
+    env: node
+    plan: free
+    region: singapore
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SQLITE_PATH
+        value: /var/data/lokesh.db
+    disk:
+      name: lokesh-data
+      mountPath: /var/data
+      sizeGB: 1

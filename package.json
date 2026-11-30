@@ -1,0 +1,46 @@
+{
+  "name": "lokesh-motors-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lokesh Motors - Two-Wheeler Service Shop Management Application",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:server && npm run build:client",
+    "start": "node dist-server/index.js",
+    "setup-admin": "tsx server/scripts/setup-admin.ts",
+    "reset-admin": "tsx server/scripts/reset-admin.ts",
+    "test": "node --import tsx --test tests/integration.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.server.json && npm --prefix client run typecheck"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.1",
+    "pg": "^8.14.1",
+    "ws": "^8.18.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.1",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.13.10",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.11.11",
+    "@types/ws": "^8.18.1",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
